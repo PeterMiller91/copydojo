@@ -1,0 +1,10 @@
+# Copy Dojo – Schutzregeln (Apache)
+Options -Indexes
+<FilesMatch "^(config\.php|config\.example\.php|README\.md|\.gitignore)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(\.git|dojo-data)(/|$)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

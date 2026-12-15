@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy Dojo</title>
+<meta name="claude:search" content="Copy Dojo ist ein umfassender Copywriting-Trainer mit 24-Wochen-Lehrplan in 6 Phasen, täglichen Schreibaufgaben, Wochentests und einem KI-Coach, der Texte nach den Prinzipien bekannter Werbetexter bewertet. Dazu Lektionen, Headline-Formeln, Frameworks, Drills, Swipe-File, Text-Check, Copywork, Karriere-Meilensteine mit Einnahmen-Tracker, Leseliste und Fortschritt mit Rängen. Gestaltet wie ein Manuskript auf weißem Papier mit rotem Lektoratsstift.">
+<script>try{var t=localStorage.getItem("copydojo-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool, focused and a little fierce
+   IDEA a writer's manuscript under an editor's red pencil
+   PICTURE the writing desk: brief + typed draft on the left, red-pencil scorecard on the right
+   COLOUR pure white paper, ink black, editor red #d62f1f, highlighter yellow #ffe14d
+   TYPE Archivo 800 display + Archivo text, Courier Prime for drafts
+   LAYOUT black top bar + tabs; each view = modest title, then its working surface; phone stacks */
+:root{color-scheme:light dark;--hd-bg:light-dark(#ffffff,#141414);--hd-ink:light-dark(#141414,#f1efe9);--hd-mute:light-dark(#5d5d5d,#a9a7a1);--hd-track:light-dark(#e3e1dc,#3a3836);--hd-line:light-dark(#e3e1dc,#141414);--art:light-dark(#f6f5f2,#141414);--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1efe9);--mute:light-dark(#5d5d5d,#a9a7a1);--line:light-dark(#e3e1dc,#2e2d2b);--panel:light-dark(#f6f5f2,#1b1b1a);--red:light-dark(#d62f1f,#ff5a48);--hi:light-dark(#ffe14d,#8a7400);--ok:light-dark(#1f7a3a,#5fd07f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:24px}h3{font-size:17px;letter-spacing:0}
+p{margin:0 0 .6em}
+ul,ol{margin:0 0 .8em;padding-left:1.2em}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{background:var(--hd-bg);color:var(--hd-ink);border-bottom:1px solid var(--hd-line)}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em}.logo b{color:var(--red)}
+.stats{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.stats span{white-space:nowrap}.stats strong{font-size:17px}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav a{flex:none;color:inherit;text-decoration:none;padding:10px 12px;font-weight:600;font-size:15px;border-bottom:3px solid transparent;opacity:.72}
+nav a.on{opacity:1;border-color:var(--red)}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{padding-block:28px 56px}
+.view{display:none}.view.on{display:block}
+.head{display:flex;gap:20px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.sub{color:var(--mute);margin-top:8px;max-width:66ch}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.blk{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.blk .ck{flex:none;width:36px;height:36px;min-height:0;padding:0;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--bg)}
+.blk.done .ck{background:var(--red);border-color:var(--red);color:#fff}
+.blk.done .t b{text-decoration:line-through;text-decoration-color:var(--red)}
+.blk .t{flex:1;text-align:left;border:0;background:none;padding:4px 0;min-height:44px;font-weight:400;cursor:pointer}
+.blk .m{font-size:13px;color:var(--mute)}
+.desk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+.sheet{background:var(--bg);border:1px solid var(--line);border-radius:4px;box-shadow:6px 6px 0 var(--panel);padding:22px 24px 20px 70px;position:relative}
+.sheet::before{content:"";position:absolute;left:58px;top:0;bottom:0;border-left:2px solid color-mix(in srgb,var(--red) 35%,transparent)}
+.brief{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;font-size:15px;margin:0 0 14px}
+.brief dt{color:var(--mute)}.brief dd{margin:0}
+.task{background:var(--hi);color:#141414;padding:2px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+textarea,input[type=text],input[type=number],input[type=date]{font:16px Archivo,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea.paper{min-height:260px;resize:vertical;border:0;border-top:1px dashed var(--line);border-radius:0;background:repeating-linear-gradient(var(--bg) 0 31px,var(--line) 31px 32px);font:17px/32px "Courier Prime",ui-monospace,monospace;padding:0 4px}
+textarea.mono{font:16px/1.6 "Courier Prime",monospace;min-height:160px;resize:vertical}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button.ghost{border-color:var(--line)}
+button.sm{min-height:36px;font-size:14px;padding:0 12px}
+button:disabled{opacity:.55;cursor:wait}
+select{font:16px Archivo,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+label.lab,.lab{font-size:13px;color:var(--mute);margin:0 0 4px;display:block}
+.timer{font:700 20px "Courier Prime",monospace;white-space:nowrap;margin-left:auto}
+.count{font-size:13px;color:var(--mute);margin-top:8px}
+.coach{background:var(--panel);border-radius:10px;padding:20px;border-top:6px solid var(--red)}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.score b{font-size:clamp(48px,7vw,72px);line-height:1;color:var(--red);font-weight:800;letter-spacing:-.03em}
+.band{font-weight:600;background:var(--ink);color:var(--bg);padding:2px 10px;border-radius:20px;font-size:13px;white-space:nowrap}
+.crit{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.6em;gap:6px 10px;align-items:center;font-size:14px;margin-bottom:14px}
+.tr{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.tr i{display:block;height:100%;background:var(--ink);border-radius:5px;transition:width .6s}
+.tr i.r{background:var(--red)}
+.v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.marks{list-style:none;padding:0;margin:0 0 14px}
+.marks li{padding:8px 0 8px 26px;border-top:1px solid var(--line);position:relative;font-size:15px}
+.marks li::before{content:"✎";position:absolute;left:2px;color:var(--red);font-weight:700}
+.rew{font:16px/1.5 "Courier Prime",monospace;background:var(--bg);border-left:3px solid var(--red);padding:10px 12px;white-space:pre-wrap;margin-bottom:12px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.err{color:var(--red);font-size:14px}
+.okc{color:var(--ok);font-weight:600}
+.verdict{border-radius:8px;padding:12px 14px;margin:12px 0;font-weight:600}
+.verdict.pass{background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.verdict.fail{background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.plan{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+.weeks{display:flex;flex-direction:column;gap:2px}
+.weeks h3{margin:14px 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+.weeks h3:first-child{margin-top:0}
+.wb{display:flex;gap:10px;align-items:center;border:0;border-radius:6px;background:none;text-align:left;font-weight:400;padding:6px 10px;min-height:40px}
+.wb .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;border:2px solid var(--line)}
+.wb.pass .n{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wb.now .n{border-color:var(--red);color:var(--red)}
+.wb.sel{background:var(--panel);font-weight:600}
+.wb.lock{color:var(--mute)}
+.lesson{border-top:6px solid var(--ink);padding-top:16px}
+.lesson .kern{font-size:19px;line-height:1.5;max-width:62ch;margin:12px 0 18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:14px 0}
+.box{background:var(--panel);border-radius:8px;padding:14px 16px}
+.box.bad{border-left:4px solid var(--mute)}.box.good{border-left:4px solid var(--red)}
+.box .ex{font:16px/1.5 "Courier Prime",monospace}
+.quiz{margin-top:14px}
+.qq{border-top:1px solid var(--line);padding:12px 0}
+.qq .opts{display:grid;gap:6px;margin-top:8px}
+.qq button{text-align:left;font-weight:400;border-color:var(--line);min-height:44px;padding:8px 12px;line-height:1.35}
+.qq button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.qq button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card .who{font-size:13px;color:var(--red);font-weight:600}
+.card blockquote{margin:4px 0;font:700 18px/1.3 Archivo,sans-serif;letter-spacing:-.01em}
+.card .q{margin-top:auto;font-size:14px;color:var(--mute)}
+.card button{align-self:flex-start;margin-top:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{min-height:38px;border-color:var(--line);font-weight:600}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(20em,1fr));gap:10px}
+.fx{background:var(--panel);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.fx b{font-size:16px}.fx span{font:15px/1.45 "Courier Prime",monospace;color:var(--mute)}
+.fx button{align-self:flex-start}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.steps span{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:14px}
+.sec{margin-top:34px}
+.sec>h2{margin-bottom:12px}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.form .wide{grid-column:1/-1}
+.ms{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.ms label{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--panel);cursor:pointer;min-height:44px}
+.ms input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.ms input:checked+span{text-decoration:line-through;color:var(--mute)}
+.big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-bottom:24px}
+.kpi{background:var(--panel);border-radius:10px;padding:14px 16px}
+.kpi .big{font-size:clamp(30px,4vw,40px)}
+.kpi .lab{margin-top:4px}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.heat{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:10px}
+.heat i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.heat i.l1{background:color-mix(in srgb,var(--red) 45%,var(--bg))}.heat i.l2{background:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--hi);color:#141414;white-space:nowrap}
+.cw{font:18px/1.7 "Courier Prime",monospace;background:var(--panel);border-radius:8px;padding:14px 16px;white-space:pre-wrap;min-height:120px}
+.cw .c{color:var(--ok)}.cw .x{background:color-mix(in srgb,var(--red) 30%,transparent);color:var(--red)}.cw .cur{border-left:2px solid var(--red)}
+.cw .rest{color:var(--mute)}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:16px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+@media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}.weeks{flex-direction:row;overflow-x:auto;padding-bottom:6px}.weeks h3{display:none}.wb{flex:none}.wb .t{display:none}}
+@media(max-width:860px){.desk,.prog,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.strip,.form{grid-template-columns:minmax(0,1fr)}.sheet{padding:16px 14px 16px 42px}.sheet::before{left:30px}.brief{grid-template-columns:minmax(0,1fr)}.brief dt{margin-top:6px}.stats{margin-left:0;gap:12px}table{font-size:13px}th,td{padding:6px 4px}.crit{grid-template-columns:7em minmax(0,1fr) 2.4em}}
+dialog{border:0;border-radius:12px;padding:24px;max-width:min(420px,92vw);background:var(--bg);color:var(--ink);border-top:6px solid var(--red)}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+.ub{min-height:36px;padding:0 12px;border-color:var(--hd-mute);background:transparent;color:var(--hd-ink);font-size:14px}
+.pbarwrap{padding-block:4px 12px}
+.pb-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;font-size:14px;margin-bottom:6px;color:inherit;text-decoration:none}
+.pb-top b{font-weight:800}.pb-top .pct{font-weight:800;font-size:16px;white-space:nowrap}
+.pb-track{display:flex;gap:3px;height:12px}
+.pb-seg{flex:1 1 0;background:var(--hd-track);border-radius:3px;overflow:hidden}
+.pb-seg i{display:block;height:100%;background:var(--red);transition:width .6s}
+.pb-seg i.cur{box-shadow:inset -3px 0 0 var(--hd-ink)}
+.pb-labels{display:flex;gap:3px;font-size:12px;color:var(--hd-mute);margin-top:4px}
+.pb-labels span{flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-labels span.on{color:var(--hd-ink);font-weight:600}
+.mini{display:flex;gap:2px;height:8px;min-width:120px;margin-top:4px}.mini i{flex:1 1 0;background:var(--line);border-radius:2px;overflow:hidden}.mini i b{display:block;height:100%;background:var(--red)}
+#authScreen{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+#authScreen[hidden]{display:none}
+.auth-art{background:var(--art);color:var(--ink);padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.auth-art h1{font-size:clamp(36px,5vw,60px)}
+.auth-art .logo{font-size:24px}
+.journey{display:grid;gap:8px}
+.journey div{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.journey b{width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;border:2px solid var(--red);color:var(--red);font-weight:800}
+.journey div:first-child b{background:var(--red);color:#fff}
+.thm{position:fixed;top:12px;right:12px;z-index:41}
+.auth-form{padding:clamp(24px,5vw,64px);display:flex;align-items:center;justify-content:center}
+.auth-form .sheet{width:100%;max-width:460px}
+.tabs{display:flex;gap:6px;margin-bottom:16px}
+.tabs button{flex:1}.tabs button.on{background:var(--ink);color:var(--bg)}
+.fld{margin-bottom:12px}
+.fld input{width:100%}
+input[type=password]{font:16px Archivo,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:12px}.chk input{width:20px;height:20px;accent-color:var(--red)}
+dialog{border:0;border-radius:12px;padding:24px;width:min(480px,94vw);max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink);border-top:6px solid var(--red)}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+dialog details{margin-top:12px}
+.danger{border-color:var(--red);color:var(--red)}
+@media(max-width:800px){#authScreen{grid-template-columns:minmax(0,1fr)}.auth-art{gap:16px}.journey{display:none}}
+@media(max-width:600px){.pb-labels{display:none}}
+.vposter{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:12px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);min-height:64px;font-weight:400;cursor:pointer}
+.vposter:hover{border-color:var(--red)}
+.vp-play{flex:none;width:46px;height:46px;border-radius:50%;background:var(--red);position:relative}
+.vp-play::after{content:"";position:absolute;left:18px;top:14px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.vp-t{display:flex;flex-direction:column;gap:2px}.vp-t b{font-size:16px}.vp-t>span{font-size:13px;color:var(--mute)}
+.vposter.compact{width:auto;max-width:440px;min-height:56px;padding:8px 14px 8px 10px}
+.dvid{display:flex;gap:10px;flex-wrap:wrap}
+#vidDlg{width:min(980px,96vw);max-width:none;padding:16px 18px}
+.v-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.v-head h2{font-size:20px}
+.v-stage{position:relative;aspect-ratio:16/9;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;container-type:inline-size}
+.v-stage::before{content:"";position:absolute;left:7cqw;top:0;bottom:0;border-left:2px solid color-mix(in srgb,var(--red) 40%,transparent)}
+#vScene{position:absolute;inset:0;padding:5cqw 6cqw 9cqw 10cqw;display:flex}
+.vs{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.6cqw;animation:vin .5s ease both}
+.v-kick,.v-lab{font-size:2cqw;color:var(--red);font-weight:600;margin:0}
+.vs h2{font-size:5.4cqw;line-height:1.05;margin:0}
+.v-sub{font-size:2.2cqw;color:var(--mute);margin:0}
+.v-big{font-size:3cqw;line-height:1.35;margin:0;max-width:72cqw}
+.v-big mark{background:linear-gradient(var(--hi),var(--hi)) no-repeat 0 85%/0% 40%;color:inherit;animation:vmark 1.4s .3s ease forwards}
+.v-pen{display:block;height:.7cqw;width:40cqw;background:var(--red);border-radius:1cqw;transform-origin:left;animation:vpen .9s .3s ease both}
+.v-list{margin:0;padding-left:3cqw;font-size:2.5cqw;line-height:1.35;display:grid;gap:1.1cqw}
+.v-list li.old{color:var(--mute)}.v-list li.new{font-weight:600;animation:vslide .5s ease both}.v-list li.fut{visibility:hidden}
+.v-list li.new::marker{color:var(--red)}
+.v-cmp{flex-direction:row;align-items:center;gap:3cqw}
+.v-box{flex:1;background:var(--panel);border-radius:1cqw;padding:2.5cqw;border-left:.6cqw solid var(--mute)}
+.v-box.good{border-color:var(--red);visibility:hidden}.v-box.good.show{visibility:visible;animation:vpop .6s .4s ease both}
+.v-mono{font:2.7cqw/1.45 "Courier Prime",monospace;margin:1cqw 0 0}
+.v-box.bad.struck .v-mono{background:linear-gradient(var(--red),var(--red)) no-repeat 0 55%/0% .35cqw;animation:vstrike .8s ease forwards}
+.v-warn{flex-direction:row;align-items:center;gap:4cqw}
+.v-stamp{flex:none;width:14cqw;height:14cqw;border-radius:50%;border:1cqw solid var(--red);color:var(--red);display:grid;place-items:center;font-size:7cqw;font-weight:800;transform:rotate(-8deg);animation:vstamp .5s ease both}
+.v-warn.ok .v-stamp{border-color:var(--ok);color:var(--ok)}
+.v-steps{display:flex;flex-wrap:wrap;gap:.8cqw}
+.v-steps span{font-size:1.8cqw;padding:.4cqw 1.2cqw;border-radius:3cqw;border:.25cqw solid var(--line);color:var(--mute)}
+.v-steps span.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.v-steps span.cur{background:var(--red);color:#fff;border-color:var(--red);animation:vpop .5s ease both}
+.v-step{margin-top:2cqw!important}
+.v-pat{font:700 3.6cqw/1.3 "Courier Prime",monospace;margin:0}.v-pat b{color:var(--red)}
+.v-ex{font-size:3cqw}
+.v-end{display:flex;gap:12px;flex-wrap:wrap;margin-top:2cqw}
+.v-cap{position:absolute;left:0;right:0;bottom:0;background:rgb(20 20 20/.84);color:#fff;font-size:max(13px,1.9cqw);line-height:1.35;padding:1.2cqw 3cqw;text-align:center}
+.v-segs{display:flex;gap:3px;margin:10px 0 6px}
+.v-segs button{flex:1;min-height:22px;padding:8px 0;border:0;background:none;border-radius:0}
+.v-segs i{display:block;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.v-segs .done i{background:var(--ink)}
+.v-segs .cur i::after{content:"";position:absolute;inset:0;background:var(--red);transform-origin:left;animation:vfill linear both;animation-duration:inherit}
+#vidDlg:not(.playing) .v-segs .cur i::after{animation:none;transform:scaleX(.1)}
+.v-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.v-pos{font-size:14px;color:var(--mute);margin-right:auto}
+@keyframes vin{from{opacity:0;transform:translateY(1.5cqw)}}
+@keyframes vmark{to{background-size:100% 40%}}
+@keyframes vpen{from{transform:scaleX(0)}}
+@keyframes vslide{from{opacity:0;transform:translateX(-2cqw)}}
+@keyframes vpop{from{opacity:0;transform:scale(.92)}}
+@keyframes vstrike{to{background-size:100% .35cqw}}
+@keyframes vstamp{from{opacity:0;transform:scale(1.6) rotate(-8deg)}}
+@keyframes vfill{from{transform:scaleX(0)}}
+@media(max-width:600px){.v-stage{aspect-ratio:4/5}#vScene{padding:7cqw 6cqw 24cqw 11cqw}.vs h2{font-size:8cqw}.v-big{font-size:4.6cqw;max-width:none}.v-list{font-size:3.8cqw}.v-mono{font-size:4cqw}.v-cmp{flex-direction:column;align-items:stretch}.v-kick,.v-lab,.v-sub{font-size:3.4cqw}.v-steps span{font-size:3cqw}.v-pat{font-size:5cqw}.v-ex{font-size:4.2cqw}.v-cap{font-size:13px}.v-stamp{width:18cqw;height:18cqw;font-size:9cqw}}
+@media(prefers-reduced-motion:reduce){.vs,.v-list li.new,.v-box.good.show,.v-stamp,.v-pen{animation:none}.v-big mark{animation:none;background-size:100% 40%}.v-box.bad.struck .v-mono{animation:none;background-size:100% .35cqw}}
+@media(prefers-reduced-motion:reduce){.tr i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="logo">Copy<b>.</b>Dojo</div>
+    <div class="stats"><span id="sRank">Lehrling</span><span><strong id="sXp">0</strong> XP</span><span>Serie <strong id="sStreak">0</strong> Tage</span><span>Woche <strong id="sWeek">1</strong>/24</span><span>Ø <strong id="sAvg">–</strong></span><button class="ub" id="themeBtn" aria-label="Farbmodus wechseln">Modus: Auto</button><button class="ub" id="userBtn" hidden></button></div>
+  </div>
+  <nav class="wrap" id="nav">
+    <a href="#heute">Heute</a><a href="#lehrplan">Lehrplan</a><a href="#formeln">Formeln</a><a href="#drills">Drills</a><a href="#swipe">Swipe-File</a><a href="#check">Text-Check</a><a href="#copywork">Copywork</a><a href="#karriere">Karriere</a><a href="#fortschritt">Fortschritt</a><a href="#nutzer" id="navNutzer" hidden>Nutzer</a>
+  </nav>
+  <div class="wrap pbarwrap"><a class="pb-top" href="#lehrplan" id="pbTop"></a><div class="pb-track" id="pbTrack" role="progressbar" aria-label="Fortschritt im Lehrplan" aria-valuemin="0" aria-valuemax="100"></div><div class="pb-labels" id="pbLabels"></div></div>
+</header>
+<main class="wrap">
+
+<section class="view" id="v-heute">
+  <div class="head">
+    <div><h1 id="dTitle">Heute</h1><p class="sub" id="dSub"></p></div>
+    <div class="dvid" id="dVid"></div>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="desk">
+    <div class="sheet">
+      <dl class="brief" id="brief"></dl>
+      <label class="lab" for="draft">Dein Entwurf</label>
+      <textarea id="draft" class="paper" spellcheck="true"></textarea>
+      <div class="bar">
+        <select id="coachSel" aria-label="Coach"></select>
+        <button class="pri" id="rate">Vom Coach bewerten lassen</button>
+        <span class="timer" id="timer">20:00</span><button id="tbtn" class="ghost">Start</button>
+      </div>
+      <div class="bar">
+        <select id="pathSel" aria-label="Geldweg für die Aufgaben"></select>
+        <button class="ghost sm" id="aiTask">Neue Aufgabe von der KI</button>
+        <button class="ghost sm" id="backPlan" hidden>Zurück zum Lehrplan-Tag</button>
+      </div>
+      <p class="count" id="count"></p>
+    </div>
+    <aside class="coach" aria-live="polite">
+      <h2>Rotstift</h2>
+      <div id="fb"></div>
+      <div id="dayAct"></div>
+      <div id="pro"></div>
+    </aside>
+  </div>
+  <div class="sec" id="todayQuiz"></div>
+</section>
+
+<section class="view" id="v-lehrplan">
+  <div class="head"><div><h1>24 Wochen vom Anfänger zum Profi</h1><p class="sub">6 Phasen, jede Woche eine Lektion, 4 Tagesaufgaben und ein Wochentest. Ab 70 Punkten im Test wird die nächste Woche freigeschaltet.</p></div></div>
+  <div class="plan">
+    <div class="weeks" id="weeks"></div>
+    <article class="lesson" id="lesson"></article>
+  </div>
+</section>
+
+<section class="view" id="v-formeln">
+  <div class="head"><div><h1>Formeln und Frameworks</h1><p class="sub">Bewährte Muster der Profis. „In Entwurf“ setzt die Formel auf deinen Schreibtisch, damit du sie sofort füllst.</p></div></div>
+  <h2>Headline-Formeln</h2>
+  <div id="fxVid" style="margin-top:12px;max-width:640px"></div>
+  <div class="flist" id="formulas" style="margin-top:12px"></div>
+  <div class="sec"><h2>Frameworks</h2><div class="grid" id="frameworks"></div></div>
+</section>
+
+<section class="view" id="v-drills">
+  <div class="head"><div><h1>Drills für jeden Tag</h1><p class="sub">Kurze Übungen für einen Muskel. „Üben“ legt den Drill mit einem passenden Produkt auf deinen Schreibtisch.</p></div></div>
+  <div class="chips" id="drillChips"></div>
+  <div class="grid" id="drills"></div>
+</section>
+
+<section class="view" id="v-swipe">
+  <div class="head"><div><h1>Swipe-File</h1><p class="sub">Prinzipien der Großen, plus deine eigene Sammlung. Profis sammeln jeden Tag Texte, die funktionieren, und schreiben auf, warum.</p></div></div>
+  <div class="grid" id="swipe"></div>
+  <div class="sec"><h2>Meine Sammlung</h2>
+    <form id="mySwipeForm" class="form">
+      <div class="wide"><label class="lab" for="msText">Text, der dich überzeugt hat</label><textarea id="msText" class="mono" style="min-height:100px" placeholder="Headline, Hook, Mail, Anzeige …"></textarea></div>
+      <div><label class="lab" for="msSrc">Quelle</label><input type="text" id="msSrc" placeholder="z. B. Instagram-Ad, Newsletter"></div>
+      <div><label class="lab" for="msWhy">Warum es funktioniert</label><input type="text" id="msWhy" placeholder="z. B. konkrete Zahl im Hook"></div>
+      <div><button class="pri" type="submit">Speichern</button></div>
+    </form>
+    <div class="grid" id="mySwipe" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<section class="view" id="v-check">
+  <div class="head"><div><h1>Text-Check</h1><p class="sub">Füg einen beliebigen Text ein: eine eigene Anzeige, einen Post, eine Mail oder einen Kundentext. Der Coach bewertet ihn wie eine Übung.</p></div></div>
+  <div class="desk">
+    <div>
+      <div class="form">
+        <div><label class="lab" for="ckType">Textart</label><select id="ckType"></select></div>
+        <div><label class="lab" for="ckCoach">Coach</label><select id="ckCoach"></select></div>
+        <div><label class="lab" for="ckZg">Zielgruppe</label><input type="text" id="ckZg" placeholder="Wer soll das lesen?"></div>
+        <div class="wide"><label class="lab" for="ckText">Dein Text</label><textarea id="ckText" class="mono" style="min-height:280px"></textarea></div>
+      </div>
+      <div class="bar"><button class="pri" id="ckRate">Text prüfen lassen</button><span class="count" id="ckCount"></span></div>
+    </div>
+    <aside class="coach" aria-live="polite"><h2>Rotstift</h2><div id="ckFb"><p class="note">Noch kein Text geprüft.</p></div></aside>
+  </div>
+</section>
+
+<section class="view" id="v-copywork">
+  <div class="head"><div><h1>Copywork</h1><p class="sub">Benjamin Franklin und viele Texter trainierten so: starke Texte Wort für Wort abschreiben, bis Rhythmus und Struktur in Fleisch und Blut übergehen. Nimm einen Text aus deiner Sammlung oder eine Profi-Version vom Coach.</p></div></div>
+  <div class="form">
+    <div class="wide"><label class="lab" for="cwSrc">Vorlage</label><select id="cwSrc"></select></div>
+    <div class="wide"><label class="lab" for="cwOwn">Eigene Vorlage einfügen</label><textarea id="cwOwn" class="mono" style="min-height:90px" placeholder="Text hier einfügen, dann „Übernehmen“"></textarea></div>
+    <div><button class="ghost" id="cwUse">Übernehmen</button></div>
+  </div>
+  <div class="kpis" style="margin-top:18px"><div class="kpi"><div class="big" id="cwAcc">–</div><div class="lab">Genauigkeit</div></div><div class="kpi"><div class="big" id="cwWpm">–</div><div class="lab">Wörter pro Minute</div></div><div class="kpi"><div class="big" id="cwPct">0 %</div><div class="lab">geschafft</div></div></div>
+  <div class="cw" id="cwView"></div>
+  <label class="lab" for="cwType" style="margin-top:14px">Hier abtippen</label>
+  <textarea id="cwType" class="mono" spellcheck="false"></textarea>
+</section>
+
+<section class="view" id="v-karriere">
+  <div class="head"><div><h1>Vom Schreiben zum Geld</h1><p class="sub">Deine 4 Wege, mit Texten online zu verdienen. Hake Meilensteine ab und trag jede Einnahme ein. Der erste Euro ist der wichtigste.</p></div></div>
+  <div class="kpis"><div class="kpi"><div class="big" id="earnSum">0 €</div><div class="lab">Einnahmen gesamt</div></div><div class="kpi"><div class="big" id="earnMonth">0 €</div><div class="lab">Diesen Monat</div></div><div class="kpi"><div class="big" id="msDone">0</div><div class="lab">Meilensteine erreicht</div></div></div>
+  <div class="chips" id="pathChips"></div>
+  <div class="prog">
+    <div><h2 id="pathT"></h2><p class="sub" id="pathZ" style="margin-bottom:12px"></p><ul class="ms" id="milestones"></ul></div>
+    <div><h2>Einnahmen</h2>
+      <form class="form" id="earnForm" style="margin-top:12px">
+        <div><label class="lab" for="eDate">Datum</label><input type="date" id="eDate"></div>
+        <div><label class="lab" for="eAmt">Betrag in €</label><input type="number" id="eAmt" min="0" step="0.01"></div>
+        <div><label class="lab" for="ePath">Weg</label><select id="ePath"></select></div>
+        <div class="wide"><label class="lab" for="eNote">Wofür</label><input type="text" id="eNote" placeholder="z. B. Landingpage für Physio-Praxis"></div>
+        <div><button class="pri" type="submit">Eintragen</button></div>
+      </form>
+      <div class="scroll" style="margin-top:14px"><table><thead><tr><th>Datum</th><th>Wofür</th><th class="n">Betrag</th><th></th></tr></thead><tbody id="earnList"></tbody></table></div>
+    </div>
+  </div>
+  <div class="sec"><h2>Leseliste</h2><p class="sub" style="margin-bottom:12px">Die Bücher, auf denen der Lehrplan aufbaut, in der Reihenfolge, in der du sie brauchst.</p><ul class="ms" id="books"></ul></div>
+</section>
+
+<section class="view" id="v-fortschritt">
+  <div class="head"><div><h1 id="pTitle">Dein Fortschritt</h1><p class="sub">Wie nah du an Profi- und Meister-Niveau bist, aus allen bewerteten Texten.</p></div><button class="ghost" id="reset">Beispieldaten löschen</button></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="prog">
+    <div><h2>Fähigkeiten</h2><div class="crit" id="skills" style="margin-top:14px"></div>
+      <h2 style="margin-top:22px">Score pro Woche</h2><div class="crit" id="weekly" style="margin-top:14px"></div>
+      <h2 style="margin-top:22px">Trainingstage</h2><p class="note" style="margin:4px 0 0">Letzte 8 Wochen, ein Kästchen pro Tag</p><div class="heat" id="heat"></div></div>
+    <div><h2>Bewertete Texte</h2><div class="scroll"><table><thead><tr><th>Datum</th><th>Übung</th><th>Coach</th><th class="n">Score</th></tr></thead><tbody id="hist"></tbody></table></div><p class="note" id="sampleNote">Einträge mit „Beispiel“ sind Musterdaten zum Zeigen der App.</p></div>
+  </div>
+  <details><summary>Sicherung und Wiederherstellen</summary>
+    <p class="note">Dein Stand wird automatisch in deinem Konto gespeichert. Hier kannst du ihn zusätzlich als Text kopieren oder einen kopierten Stand zurückspielen.</p>
+    <div class="bar"><button class="ghost" id="bkCopy">Stand kopieren</button><span class="count" id="bkMsg"></span></div>
+    <textarea id="bkIn" class="mono" style="min-height:90px;margin-top:10px" placeholder="Kopierten Stand hier einfügen"></textarea>
+    <div class="bar"><button class="ghost" id="bkLoad">Stand wiederherstellen</button></div>
+  </details>
+</section>
+<section class="view" id="v-nutzer">
+  <div class="head"><div><h1>Nutzerverwaltung</h1><p class="sub">Alle Konten mit ihrem Stand im Lehrplan. Neue Nutzer legen ihr Konto selbst an, mit dem Einladungscode, und starten immer bei Modul 1.</p></div><button class="ghost" id="adReload">Aktualisieren</button></div>
+  <div class="kpis" id="adKpis"></div>
+  <div class="scroll"><table><thead><tr><th>Name</th><th>Fortschritt</th><th class="n">Tests</th><th class="n">Ø Score</th><th>Zuletzt aktiv</th><th>Aktionen</th></tr></thead><tbody id="adRows"><tr><td colspan="6" class="note">Wird geladen …</td></tr></tbody></table></div>
+  <p class="note" id="adMsg"></p>
+</section>
+</main>
+<section id="authScreen" hidden>
+  <button class="ub thm" id="themeBtn2" type="button" aria-label="Farbmodus wechseln">Modus: Auto</button>
+  <div class="auth-art">
+    <div class="logo">Copy<b>.</b>Dojo</div>
+    <h1>Schreib dich vom Anfänger zum Profi.</h1>
+    <div class="journey">
+      <div><b>1</b><span>Fundament: Leser, Nutzen, Headlines</span></div>
+      <div><b>2</b><span>Psychologie: Wünsche, Beweise, Einwände</span></div>
+      <div><b>3</b><span>Formate: Frameworks, Hooks, E-Mails</span></div>
+      <div><b>4</b><span>Angebot: Value Equation, Bonusse, Garantien</span></div>
+      <div><b>5</b><span>Verkaufen: Landingpages, Ads, Sales Letter</span></div>
+      <div><b>6</b><span>Meisterschaft: Big Idea, Testen, Kunden</span></div>
+    </div>
+    <p style="color:var(--mute);margin:0">24 Module · KI-Coach · Wochentests · dein Fortschritt auf jedem Gerät</p>
+  </div>
+  <div class="auth-form">
+    <form class="sheet" id="authForm" novalidate>
+      <div class="tabs"><button type="button" class="on" id="tabLogin">Anmelden</button><button type="button" id="tabReg">Konto anlegen</button></div>
+      <h2 id="authT" style="margin-bottom:14px">Willkommen zurück</h2>
+      <div class="fld"><label class="lab" for="auName">Name</label><input type="text" id="auName" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <div class="fld"><label class="lab" for="auPw" id="auPwL">Passwort</label><input type="password" id="auPw" autocomplete="current-password"></div>
+      <div class="fld" id="invRow" hidden><label class="lab" for="auInv" id="auInvL">Einladungscode</label><input type="text" id="auInv" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+      <label class="chk" id="impRow" hidden><input type="checkbox" id="auImp"><span>Bisherigen Fortschritt aus diesem Browser übernehmen (sonst Start bei Modul 1)</span></label>
+      <p class="err" id="authErr" aria-live="polite"></p>
+      <button class="pri" type="submit" id="authBtn" style="width:100%">Anmelden</button>
+      <button type="button" class="ghost sm" id="namesBtn" hidden style="margin-top:12px;margin-right:6px">Namen vergessen? Konten anzeigen</button><div id="namesList" class="chips" style="margin:10px 0 0"></div>
+      <button type="button" class="ghost sm" id="forgotBtn" style="margin-top:12px">Passwort vergessen?</button>
+      <p class="note" id="authNote">Noch kein Konto? Wähle „Konto anlegen“. Du brauchst den Einladungscode.</p>
+    </form>
+  </div>
+</section>
+<dialog id="userDlg">
+  <h2 id="udName"></h2>
+  <p class="note" id="udMeta" style="margin-top:4px"></p>
+  <div id="udProg" style="margin:12px 0"></div>
+  <details><summary>Mit Modul 1 neu starten</summary><p class="sub" style="margin:6px 0 10px">Dein gesamter Fortschritt wird gelöscht: Texte, Scores, Tests, XP. Konto, Swipe-Sammlung, Meilensteine und Einnahmen bleiben.</p><button class="danger" id="udReset">Ja, alles auf Modul 1 zurücksetzen</button></details>
+  <details><summary>Passwort ändern</summary><div class="fld" style="margin-top:8px"><label class="lab" for="udOld">Altes Passwort</label><input type="password" id="udOld" autocomplete="current-password"></div><div class="fld"><label class="lab" for="udNew">Neues Passwort (mind. 6 Zeichen)</label><input type="password" id="udNew" autocomplete="new-password"></div><button class="ghost" id="udPwBtn">Passwort speichern</button></details>
+  <details><summary>Konto löschen</summary><p class="sub" style="margin:6px 0 10px">Löscht Konto und Fortschritt endgültig.</p><div class="fld"><label class="lab" for="udDelPw">Passwort zur Bestätigung</label><input type="password" id="udDelPw" autocomplete="current-password"></div><button class="danger" id="udDel">Konto endgültig löschen</button></details>
+  <p class="err" id="udMsg" aria-live="polite" style="margin-top:12px"></p>
+  <div class="bar"><button class="ghost" id="udAdmin" hidden>Nutzerverwaltung</button><button class="ghost" id="udOut">Abmelden</button><button class="pri" id="udClose">Schließen</button></div>
+</dialog>
+<script src="data.js"></script>
+<script src="video.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
