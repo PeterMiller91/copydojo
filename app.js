@@ -426,6 +426,13 @@ $('forgotBtn').addEventListener('click',()=>setAuthMode(authMode==='recover'?'lo
 function askNewPw(){openUser();const d=$('userDlg').querySelectorAll('details')[1];d.open=true;$('udMsg').textContent='Du hast ein Übergangspasswort. Bitte vergib jetzt ein eigenes: Übergangspasswort als „Altes Passwort“ eingeben.';$('udOld').focus()}
 $('udDel').addEventListener('click',async()=>{if(await userAction({action:'delete',password:$('udDelPw').value})){lsSet('copydojo:'+ME.id,null);$('udDelPw').value='';logout('Dein Konto wurde gelöscht.')}});
 $('adReload').addEventListener('click',loadAdmin);
+$('adNew').addEventListener('submit',async e=>{e.preventDefault();const b=$('adNewBtn'),name=$('adNewName').value.trim();b.disabled=true;$('adMsg').textContent='';
+ try{const r=await api('/api/admin',{method:'POST',body:JSON.stringify({action:'create',name,admin:$('adNewAdmin').checked})});const j=await r.json().catch(()=>({}));
+  if(!r.ok){$('adMsg').innerHTML='<span class="err">'+esc(j.error==='exists'?'Diesen Namen gibt es schon.':j.error==='name'?AUTH_ERR.name:'Das hat nicht geklappt.')+'</span>';return}
+  $('adNewName').value='';$('adNewAdmin').checked=false;
+  $('adMsg').innerHTML=`<span class="verdict pass" style="display:block">Konto „${esc(j.user.name)}“ angelegt${j.user.admin?' (Admin)':''}.<br>Name zum Anmelden: <code style="font-size:18px">${esc(j.user.name)}</code> · Übergangspasswort: <code style="font-size:18px">${esc(j.password)}</code> <button class="ghost sm" type="button" id="cpPw">Kopieren</button><br><span style="font-weight:400">Gib beides weiter. Beim ersten Login muss ein eigenes Passwort vergeben werden.</span></span>`;
+  $('cpPw').onclick=async()=>{try{await navigator.clipboard.writeText('Name: '+j.user.name+'\nPasswort: '+j.password);$('cpPw').textContent='Kopiert'}catch(e){$('cpPw').textContent='Bitte markieren und kopieren'}};loadAdmin(true)
+ }catch(e){$('adMsg').textContent='Keine Verbindung zum Server.'}finally{b.disabled=false}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ad]');if(b)adminAction(b)});
 
 if(window.Video){Video.hooks.watched=id=>!!(S.videos&&S.videos[id]);

@@ -30,6 +30,7 @@ Daten (Konten, Fortschritt) liegen als Dateien in `dojo-data/` **einen Ordner ü
 3. **PHP prüfen:** *PHP-Einstellungen* → PHP 8.x wählen. Die Erweiterungen `curl` und `mbstring` sind standardmäßig aktiv.
 4. **Test:** `https://DEINE-DOMAIN/api.php?r=status` öffnen. Alle Werte sollten `true` sein und `storage` „außerhalb des Webordners“ zeigen.
 5. **Admin werden:** App öffnen → *Konto anlegen* mit dem Einladungscode. **Das erste Konto wird automatisch Admin.**
+6. **Nutzer hinzufügen:** Als Admin unter *Nutzer* → „Neuen Nutzer anlegen“. Du bekommst ein Übergangspasswort zum Weitergeben; beim ersten Login vergibt die Person ein eigenes. Alternativ registrieren sich Nutzer selbst mit dem Einladungscode.
 
 ## Updates einspielen
 

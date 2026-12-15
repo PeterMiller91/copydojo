@@ -205,6 +205,16 @@ function admin(): void {
         out(['users' => $rows, 'inviteSet' => cfg('APP_PASSWORD', '') !== '']);
     }
     $b = body();
+    if (($b['action'] ?? '') === 'create') {
+        $nid = normId((string) ($b['name'] ?? ''));
+        if (!validId($nid)) out(['error' => 'name'], 400);
+        $pw = tempPw();
+        $n = ['id' => $nid, 'name' => mb_substr(trim((string) $b['name']), 0, 40, 'UTF-8'), 'admin' => !empty($b['admin']), 'created' => gmdate('c'), 'tv' => 0, 'mustChange' => true];
+        $n['hash'] = password_hash($pw, PASSWORD_DEFAULT);
+        if (!createNew('users/' . $nid, $n)) out(['error' => 'exists'], 409);
+        del('state/' . $nid);
+        out(['ok' => true, 'user' => pub($n), 'password' => $pw]);
+    }
     $id = normId((string) ($b['id'] ?? ''));
     $t = validId($id) ? get('users/' . $id) : null;
     if (!$t) out(['error' => 'not_found'], 404);

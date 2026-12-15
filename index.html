@@ -399,8 +399,17 @@ dialog details{margin-top:12px}
   </details>
 </section>
 <section class="view" id="v-nutzer">
-  <div class="head"><div><h1>Nutzerverwaltung</h1><p class="sub">Alle Konten mit ihrem Stand im Lehrplan. Neue Nutzer legen ihr Konto selbst an, mit dem Einladungscode, und starten immer bei Modul 1.</p></div><button class="ghost" id="adReload">Aktualisieren</button></div>
+  <div class="head"><div><h1>Nutzerverwaltung</h1><p class="sub">Alle Konten mit ihrem Stand im Lehrplan. Neue Nutzer legst du hier an oder sie registrieren sich selbst mit dem Einladungscode. Jedes neue Konto startet bei Modul 1.</p></div><button class="ghost" id="adReload">Aktualisieren</button></div>
   <div class="kpis" id="adKpis"></div>
+  <form class="card" id="adNew" style="margin:16px 0" autocomplete="off">
+    <b>Neuen Nutzer anlegen</b>
+    <div class="bar" style="align-items:flex-end;gap:10px;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px"><label class="lab" for="adNewName">Name</label><input type="text" id="adNewName" placeholder="z. B. lisa.meier" maxlength="30" required></div>
+      <label style="display:flex;gap:6px;align-items:center;padding-bottom:12px"><input type="checkbox" id="adNewAdmin"> Admin</label>
+      <button class="pri" type="submit" id="adNewBtn">Anlegen</button>
+    </div>
+    <p class="note" style="margin:0">Name: 3–30 Zeichen, nur Buchstaben, Zahlen, Punkt, Bindestrich oder Unterstrich. Du bekommst ein Übergangspasswort zum Weitergeben. Beim ersten Login vergibt die Person ein eigenes Passwort.</p>
+  </form>
   <div class="scroll"><table><thead><tr><th>Name</th><th>Fortschritt</th><th class="n">Tests</th><th class="n">Ø Score</th><th>Zuletzt aktiv</th><th>Aktionen</th></tr></thead><tbody id="adRows"><tr><td colspan="6" class="note">Wird geladen …</td></tr></tbody></table></div>
   <p class="note" id="adMsg"></p>
 </section>
